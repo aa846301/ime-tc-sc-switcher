@@ -70,7 +70,7 @@ pwsh packaging/build.ps1
 1. 跑完[完整實測](tests/e2e/README.md)。
 2. 修改 `Cargo.toml` 的 `version`，在本機打包一次。
 3. 推送後，可以先在 GitHub 的 Actions 頁面手動執行；這樣只打包，不發布。
-4. 推送同版本的標籤，例如 `v2.0.0`，就會自動發布。標籤與 `Cargo.toml` 的版本不一致時會停下來。
+4. 推送同版本的標籤，例如 `v2.0.0`，就會自動發布。下載頁的檔案說明在 `packaging/release-notes.md`。標籤與 `Cargo.toml` 的版本不一致時會停下來。
 
 ## 發布前的實測
 

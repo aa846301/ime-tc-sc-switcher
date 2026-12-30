@@ -47,4 +47,9 @@ Compress-Archive "$AhkDir\*" "$dist\${app}_v${version}_ahk.zip"
 
 $files = Get-ChildItem $dist
 $files | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $($_.Name)" } | Set-Content "$dist\SHA256SUMS.txt"
+
+# Release 頁面的說明
+(Get-Content -Raw "$PSScriptRoot\release-notes.md").Replace('{app}', $app).Replace('{version}', $version) |
+  Set-Content "$root\target\release-notes.md"
+
 $files | Format-Table Name, @{ n = 'MB'; e = { '{0:n1}' -f ($_.Length / 1MB) } }
