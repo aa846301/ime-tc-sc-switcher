@@ -76,9 +76,16 @@ pwsh packaging/build.ps1
 
 編譯成功和 `cargo test` 通過不算測完。每次改完程式、發布之前，都要在自己的電腦上跑完整實測：真的按熱鍵、在記事本打字、存檔再讀檔比對。GitHub 的自動編譯環境跑不了這個測試。做法見 [tests/e2e/README.md](tests/e2e/README.md)。
 
-## 舊版腳本
+## 資料夾
 
-`ChineseInputSwitcher_AHK2.0up.ahk` 與 `SwitchChineseIME_CN_TW.bat` 是原本的版本。
+| 位置 | 內容 |
+| ---- | ---- |
+| `src/` | 程式碼 |
+| `assets/` | 圖示 |
+| `packaging/` | 打包腳本與安裝程式 |
+| `tests/e2e/` | 實測腳本與流程 |
+| `legacy/` | 原本的 AutoHotkey 與批次檔版本 |
+| `target/` | 編譯、打包與實測的輸出，不進版本控制，可以整個刪除 |
 
 ## 感謝原作者
 

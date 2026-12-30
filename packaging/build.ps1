@@ -39,7 +39,7 @@ if (!$AhkDir) {
   $AhkDir = "$root\target\ahk"; New-Item -ItemType Directory -Force $AhkDir | Out-Null
   $ahk = "$env:ProgramFiles\AutoHotkey"
   if (!(Test-Path "$ahk\Compiler\Ahk2Exe.exe")) { throw '找不到 AutoHotkey v2 與 Ahk2Exe，請先安裝 AutoHotkey' }
-  $source = Get-Item "$root\*.ahk"; $out = "$AhkDir\$($source.BaseName).exe"
+  $source = Get-Item "$root\legacy\*.ahk"; $out = "$AhkDir\$($source.BaseName).exe"
   $p = Start-Process "$ahk\Compiler\Ahk2Exe.exe" "/in `"$source`" /out `"$out`" /base `"$ahk\v2\AutoHotkey64.exe`" /silent verbose" -Wait -PassThru
   if ($p.ExitCode -or !(Test-Path $out)) { throw "AHK 版編譯失敗：$($p.ExitCode)" }
 }

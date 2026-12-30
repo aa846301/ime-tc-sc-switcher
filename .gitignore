@@ -1,37 +1,7 @@
-# .NET Build Results
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
+# 編譯、打包與實測的輸出
+/target/
 
-# Visual Studio cache/options directory
+# 編輯器
 .vs/
 .vscode/
-
-# JetBrains Rider
 .idea/
-*.sln.iml
-
-# User-specific files
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-
-# Build results
-[Dd]ebug/
-[Dd]ebugPublic/
-[Rr]elease/
-[Rr]eleases/
-x64/
-x86/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-bld/
-[Bb]in/
-[Oo]bj/
-[Ll]og/ 
-# Rust
-/target/
-/config.json
-/*.exe

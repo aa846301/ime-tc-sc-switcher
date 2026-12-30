@@ -23,7 +23,7 @@ jobs:
           x64: true
           x86: false
           compression: none
-          in: ""
+          in: legacy
           out: build
 
       - name: Package
