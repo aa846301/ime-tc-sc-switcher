@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<clipPath id="r"><rect x="4" y="4" width="248" height="248" rx="52"/></clipPath>
+<clipPath id="a"><path d="M0 0H251L0 251z"/></clipPath>
+<clipPath id="b"><path d="M256 5V256H5z"/></clipPath>
+<g clip-path="url(#r)"><path fill="#23304a" d="M0 0h256v256H0z"/><path fill="#e2513a" d="M256 0v256H0z"/></g>
+<g fill="none" stroke="#fff8ec" stroke-width="12.35" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#a)"><polyline points="38.9,36 57.4,48.8"/><polyline points="28.9,77.4 48.8,88.8"/><polyline points="33.1,161.7 57.4,114.5"/><polyline points="71.7,44.6 165.9,44.6"/><polyline points="98.8,27.4 98.8,61.7"/><polyline points="138.8,27.4 138.8,61.7"/><polyline points="84.5,71.7 153.1,71.7 153.1,97.4 84.5,97.4 84.5,71.7"/><polyline points="118.8,61.7 118.8,134.5"/><polyline points="80.3,116 157.4,116"/><polyline points="70.3,136 167.4,136"/><polyline points="117.4,137.4 104.5,153.1 74.6,165.9"/><polyline points="120.2,137.4 134.5,153.1 164.5,165.9"/></g>
+<g clip-path="url(#b)"><polyline points="100.1,97.2 118.6,110"/><polyline points="90.1,138.6 110,150"/><polyline points="94.3,222.9 118.6,175.7"/><polyline points="135.8,105.8 220,105.8 211.4,141.5 195.7,171.5 171.5,200 134.3,225.7"/><polyline points="147.2,135.8 164.3,168.6 190,200 228.6,225.7"/></g>
+</g></svg>

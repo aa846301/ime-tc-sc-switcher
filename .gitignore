@@ -31,3 +31,7 @@ bld/
 [Bb]in/
 [Oo]bj/
 [Ll]og/ 
+# Rust
+/target/
+/config.json
+/*.exe

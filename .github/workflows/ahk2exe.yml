@@ -1,49 +1,44 @@
-name: Build and Release AHK
+name: Build and Release
 
+# 打包步驟都在 packaging/build.ps1，本機可以先跑過。這裡只準備環境和發布。
+# 推 v* 標籤會發布；手動執行只打包，檔案附在這次執行的頁面，不會發布。
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Version number (e.g. v1.0.0)'
-        required: true
-        default: 'test-v0.0.1'
+
+permissions:
+  contents: write
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2025   # 內建 Inno Setup 與 Rust；固定版本，不會突然換環境
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Build AHK scripts
+      - name: Build AHK version
         uses: nukdokplex/autohotkey-build@v1
         with:
-          version: v2.0.18    # 改為 AutoHotkey v2.0.18 版本
-          x64: true           # 編譯 64 位版本
-          x86: false          # 不編譯 32 位版本
-          compression: none    
-          in: ""             # 從根目錄搜索 .ahk 文件
-          out: "build"       # 輸出到 build 目錄
+          version: v2.0.18
+          x64: true
+          x86: false
+          compression: none
+          in: ""
+          out: build
 
-      - name: Create ZIP archive
-        run: |
-          cd build
-          $version = "${{ github.event.inputs.version || github.ref_name }}"
-          $repoName = "${{ github.event.repository.name }}"
-          $zipName = "${repoName}_${version}.zip"
-          Compress-Archive -Path * -DestinationPath "../$zipName"
+      - name: Package
         shell: pwsh
+        run: ./packaging/build.ps1 -AhkDir build -Tag "${{ github.ref_type == 'tag' && github.ref_name || '' }}"
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
+      - uses: actions/upload-artifact@v4
         with:
-          files: ${{ github.event.repository.name }}_${{ github.event.inputs.version || github.ref_name }}.zip
-          name: Release ${{ github.event.inputs.version || github.ref_name }}
-          draft: ${{ github.event_name == 'workflow_dispatch' }}
-          prerelease: false
-          generate_release_notes: true
+          name: dist
+          path: target/dist/
+          if-no-files-found: error
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        shell: pwsh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" (Get-ChildItem target/dist).FullName --title "Release ${{ github.ref_name }}" --generate-notes
